@@ -15,9 +15,10 @@ export default function Home(){
  const [email,setEmail]=useState(""),[userId,setUserId]=useState<string|null>(null),[notice,setNotice]=useState(""),[loading,setLoading]=useState(false),[showSell,setShowSell]=useState(false),[favorites,setFavorites]=useState<string[]>([]);
  const [title,setTitle]=useState(""),[description,setDescription]=useState(""),[price,setPrice]=useState(""),[city,setCity]=useState("Petite-Île"),[condition,setCondition]=useState("bon_etat"),[categoryId,setCategoryId]=useState("1"),[photo,setPhoto]=useState<File|null>(null);
  async function loadListings(){
-  if(!supabase)return;
-  const {data,error}=await supabase.from("listings").select("id,title,description,price,city,condition,category_id,listing_images(storage_path)").eq("status","active").order("created_at",{ascending:false}).limit(40);
-  if(!error&&data){setItems(data.map((row:any)=>({...row,photo:row.listing_images?.[0]?.storage_path?supabase.storage.from("lokaldrip-listings").getPublicUrl(row.listing_images[0].storage_path).data.publicUrl:undefined})));}
+  const client = supabase;
+  if(!client)return;
+  const {data,error}=await client.from("listings").select("id,title,description,price,city,condition,category_id,listing_images(storage_path)").eq("status","active").order("created_at",{ascending:false}).limit(40);
+  if(!error&&data){setItems(data.map((row:any)=>({...row,photo:row.listing_images?.[0]?.storage_path?client.storage.from("lokaldrip-listings").getPublicUrl(row.listing_images[0].storage_path).data.publicUrl:undefined})));}
  }
  useEffect(()=>{if(!supabase)return;supabase.from("categories").select("id,name,slug").order("sort_order").then(({data})=>{if(data)setCategories(data as Category[])});supabase.auth.getUser().then(({data})=>setUserId(data.user?.id??null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setUserId(session?.user.id??null));loadListings();return()=>subscription.unsubscribe();},[]);
  useEffect(()=>{async function loadFav(){if(!supabase||!userId)return;const {data}=await supabase.from("favorites").select("listing_id").eq("user_id",userId);setFavorites((data??[]).map(x=>x.listing_id));}loadFav();},[userId]);
