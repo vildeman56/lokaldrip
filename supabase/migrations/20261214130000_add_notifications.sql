@@ -36,3 +36,4 @@ begin
 end; $$;
 create trigger messages_create_notification after insert on public.messages for each row execute function public.create_message_notification();
 do $$ begin if exists(select 1 from pg_publication where pubname='supabase_realtime') and not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='notifications') then alter publication supabase_realtime add table public.notifications; end if; end $$;
+revoke all on function public.create_message_notification() from public, anon, authenticated;
