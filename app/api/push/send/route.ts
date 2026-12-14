@@ -8,7 +8,8 @@ export async function POST(request: NextRequest) {
   const secret=process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   const vapidPublic=process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   const vapidPrivate=process.env.VAPID_PRIVATE_KEY;
-  if(!url||!publicKey||!secret||!vapidPublic||!vapidPrivate)return NextResponse.json({error:"Notifications push non configurées."},{status:503});
+  const vapidSubject=process.env.VAPID_SUBJECT;
+  if(!url||!publicKey||!secret||!vapidPublic||!vapidPrivate||!vapidSubject)return NextResponse.json({error:"Notifications push non configurées."},{status:503});
   const token=request.headers.get("authorization")?.replace(/^Bearer\s+/i,"");
   if(!token)return NextResponse.json({error:"Authentification requise."},{status:401});
   const auth=createClient(url,publicKey,{auth:{persistSession:false,autoRefreshToken:false}});
@@ -27,7 +28,7 @@ export async function POST(request: NextRequest) {
     admin.from("push_subscriptions").select("id,subscription").eq("user_id",recipient)
   ]);
   const sender=profile?.display_name||profile?.username||"Un membre";
-  webpush.setVapidDetails(process.env.VAPID_SUBJECT||"mailto:contact@lokaldrip.re",vapidPublic,vapidPrivate);
+  webpush.setVapidDetails(vapidSubject,vapidPublic,vapidPrivate);
   const payload=JSON.stringify({title:"Nouveau message de "+sender,body:String(message.body).slice(0,140),url:"/messages",tag:"lokaldrip-"+message.conversation_id});
   const results=await Promise.all((subscriptions||[]).map(async item=>{try{await webpush.sendNotification(item.subscription,payload);return null;}catch(error:any){if(error?.statusCode===404||error?.statusCode===410){await admin.from("push_subscriptions").delete().eq("id",item.id);}return error?.statusCode===404||error?.statusCode===410?null:"failed";}}));
   return NextResponse.json({ok:true,sent:(subscriptions||[]).length-results.filter(Boolean).length});
