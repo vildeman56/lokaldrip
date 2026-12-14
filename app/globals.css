@@ -54,3 +54,95 @@
 
 /* Navigation et parcours simplifiés */
 .main-nav{gap:clamp(14px,2.2vw,28px)}.navbtn{text-decoration:none;white-space:nowrap}.simple-help{margin:8px 0 0;color:#aaa;font-size:12px;line-height:1.6}.favorites-shortcut{display:inline-flex;align-items:center;gap:7px;margin:12px 0 22px;color:#ddd;text-decoration:none;font-size:12px;border:1px solid #444;padding:10px 13px}.favorites-shortcut:hover{background:#c9c9c9;color:#090909}.manifesto p strong{font-weight:900}.hero .plain{text-decoration:none}@media(max-width:700px){.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.mobile-bottom-nav a{font-size:10px}.navbtn{font-size:10px;padding:12px}.hero .actions{align-items:stretch;flex-direction:column;gap:12px}.hero .actions .btn,.hero .actions .plain{justify-content:center;text-align:center;padding:15px}.shop{padding:55px 0}.sectionhead{align-items:flex-start;gap:12px;flex-direction:column}.count{align-self:flex-end}}
+
+
+/* Lisibilité générale : titres, actions, formulaires et navigation */
+:root{scroll-behavior:smooth}
+body{font-size:15px;line-height:1.6;color:#f5f5f5}
+main{padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,h4,strong,b,label,button,.btn,.navbtn{font-weight:800}
+h2{line-height:1.08}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#d7d7d7}
+.nav{min-height:76px}
+.main-nav a{font-weight:800;font-size:13px;padding:12px 0;border-bottom:2px solid transparent}
+.main-nav a:hover,.main-nav a:focus-visible{border-bottom-color:#c9c9c9;color:#fff}
+.navbtn,.btn{min-height:46px;font-weight:900;font-size:13px;letter-spacing:.1px;border-radius:6px;justify-content:center}
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.simple-help,.messaging-subtitle,.admin-intro{font-size:14px;line-height:1.65;color:#c2c2c2;max-width:620px}
+.sectionhead{gap:18px;margin-bottom:22px}
+.sectionhead h2,.account h2{font-weight:900;letter-spacing:-2px}
+.count,.message-total{font-size:12px;font-weight:900;letter-spacing:.7px;color:#e0e0e0}
+.search{border-radius:7px;min-height:52px}
+.search input{font-size:15px}
+.filter{font-size:12px;font-weight:800;border-radius:6px;min-height:40px;padding:10px 15px}
+.filter:hover,.filter:focus-visible{border-color:#fff;color:#fff}
+.filter.active{font-weight:900}
+.product{border-radius:9px;overflow:hidden}
+.productinfo h3{font-size:14px;font-weight:900;line-height:1.35}
+.productinfo p,.product small{font-size:12px;line-height:1.5}
+.productinfo>b{font-size:17px;font-weight:900}
+.view-product{min-height:42px;width:100%;justify-content:center;border-radius:6px;font-size:12px;font-weight:900}
+.sell{padding-top:64px}
+.sellform,.google-login,.account form{border-radius:10px}
+.sellform label,.account label{font-size:12px;letter-spacing:.5px;line-height:1.5;font-weight:900;color:#f4f4f4}
+.sellform input,.sellform textarea,.sellform select,.account form input{min-height:46px;border-radius:6px;font-size:15px;padding:12px 13px}
+.sellform textarea{min-height:110px}
+.sellform .notice,.account .notice,.notice{font-size:13px;line-height:1.6}
+.account p{font-size:15px;line-height:1.75}
+.google-login small,.account form small{font-size:12px;line-height:1.6}
+.messaging{padding-top:58px}
+.conversation-list h3,.admin-block h3{font-size:17px;font-weight:900}
+.conversation-item{min-height:76px}
+.conversation-copy strong{font-size:14px;font-weight:900;color:#fff}
+.conversation-listing{font-size:12px;font-weight:800;color:#e0e0e0}
+.conversation-copy small{font-size:12px;color:#c3c3c3}
+.chat-heading strong{font-size:16px;font-weight:900}
+.chat-heading small{font-size:12px;color:#d0d0d0}
+.chat-bubble{padding:12px 15px;border:1px solid #454545}
+.chat-bubble.mine{border-color:#e0e0e0;background:#e2e2e2;color:#090909}
+.chat-bubble p{font-size:14px;line-height:1.55}
+.chat-bubble small{font-size:10px;font-weight:700}
+.chat-compose input{min-height:46px;font-size:15px;border-radius:7px}
+.chat-compose .btn{font-size:12px}
+.admin-block{border-radius:9px}
+.admin-block h3{font-size:18px}
+.admin-main strong{font-size:14px;font-weight:900}
+.admin-main small,.admin-empty,.admin-member{font-size:12px;line-height:1.55}
+.admin-stats>div{border-radius:8px}
+.admin-stats strong{font-weight:900}
+.modal-close{font-weight:900}
+.listing-modal h2{font-weight:900;line-height:1.15}
+.listing-modal p{font-size:14px;line-height:1.7}
+.mobile-bottom-nav a{font-weight:800;font-size:10px;min-height:48px}
+.mobile-bottom-nav a span{font-weight:900}
+@media(max-width:700px){
+ body{font-size:14px}
+ .nav{min-height:68px}
+ .navbtn{min-height:42px;padding:10px 12px;font-size:11px}
+ .hero p{font-size:15px;line-height:1.7}
+ .sectionhead h2,.account h2{font-size:clamp(36px,10vw,46px);letter-spacing:-1.5px}
+ .shop,.sell,.admin{padding-top:44px}
+ .search{width:100%;margin:22px 0 18px}
+ .filter{min-height:42px;font-size:12px}
+ .product{padding:7px}
+ .productinfo{gap:6px;padding:11px 3px 5px}
+ .productinfo h3{font-size:12px}
+ .productinfo p,.product small{font-size:10px}
+ .productinfo>b{font-size:14px;white-space:nowrap}
+ .view-product{font-size:11px;padding:9px 6px}
+ .sellform,.google-login{padding:18px}
+ .sellform label,.account label{font-size:11px}
+ .sellform input,.sellform textarea,.sellform select,.account form input{font-size:16px}
+ .messaging{padding-top:42px}
+ .conversation-item{min-height:72px}
+ .conversation-copy strong{font-size:13px}
+ .conversation-listing,.conversation-copy small{font-size:11px}
+ .chat-bubble p{font-size:14px}
+ .admin-row{gap:8px}
+ .admin-main strong{font-size:13px}
+ .admin-main small{font-size:11px}
+ .mobile-bottom-nav{padding-top:8px}
+ .mobile-bottom-nav a{font-size:10px;min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
