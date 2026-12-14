@@ -15,6 +15,7 @@ export default function Home(){
  const [email,setEmail]=useState(""),[password,setPassword]=useState(""),[newPassword,setNewPassword]=useState(""),[resetMode,setResetMode]=useState(false),[userId,setUserId]=useState<string|null>(null),[notice,setNotice]=useState(""),[contactNotice,setContactNotice]=useState(""),[loading,setLoading]=useState(false),[showSell,setShowSell]=useState(false),[favorites,setFavorites]=useState<string[]>([]),[selectedListing,setSelectedListing]=useState<Listing|null>(null);
  const [isAdmin,setIsAdmin]=useState(false),[adminListings,setAdminListings]=useState<any[]>([]),[adminProfiles,setAdminProfiles]=useState<any[]>([]),[adminReports,setAdminReports]=useState<any[]>([]);
  const [conversations,setConversations]=useState<any[]>([]),[unreadIds,setUnreadIds]=useState<string[]>([]),[messageAlert,setMessageAlert]=useState(""),[activeConversation,setActiveConversation]=useState<any|null>(null),[chatMessages,setChatMessages]=useState<any[]>([]),[messageDraft,setMessageDraft]=useState("");
+ const [reportReason,setReportReason]=useState("comportement_inapproprie"),[reportDetails,setReportDetails]=useState(""),[showReportForm,setShowReportForm]=useState(false);
  const [title,setTitle]=useState(""),[description,setDescription]=useState(""),[price,setPrice]=useState(""),[city,setCity]=useState("Petite-Île"),[condition,setCondition]=useState("bon_etat"),[categoryId,setCategoryId]=useState("1"),[photo,setPhoto]=useState<File|null>(null);
  async function loadListings(){
   const client = supabase;
