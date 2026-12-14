@@ -146,3 +146,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .mobile-bottom-nav a{font-size:10px;min-height:46px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* Identifier immédiatement l'article lié à chaque discussion */
+.conversation-listing{display:block;margin-top:3px;padding:5px 8px;border-left:3px solid #c9c9c9;background:#252525;color:#fff;font-size:12px;font-weight:900;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.chat-heading-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.chat-heading-copy>strong{font-size:14px;font-weight:800;color:#d0d0d0}
+.chat-article-label{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#aaa}
+.chat-article-title{display:block;max-width:100%;font-size:18px;line-height:1.25;font-weight:900;color:#fff;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .conversation-listing{font-size:11px;padding:5px 7px;margin-top:4px}
+ .chat-heading-copy>strong{font-size:12px}
+ .chat-article-label{font-size:8px}
+ .chat-article-title{font-size:15px;line-height:1.25}
+ .messaging.mobile-chat-open .chat-heading>div{grid-column:3;grid-row:1;min-width:0}
+}
