@@ -161,3 +161,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .chat-article-title{font-size:15px;line-height:1.25}
  .messaging.mobile-chat-open .chat-heading>div{grid-column:3;grid-row:1;min-width:0}
 }
+
+
+/* Option de contact téléphonique sur une annonce */
+.phone-optin{display:block;margin:10px 0}.phone-optin span{display:flex;align-items:center;gap:10px}.phone-optin input[type=checkbox]{width:18px;height:18px;min-height:18px;accent-color:#f5f5f5}.listing-phone{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0;padding:14px;background:#171717;border:1px solid #444;border-radius:8px}.listing-phone strong{width:100%;font-size:13px}.listing-phone .btn{min-width:170px}.listing-phone a{text-decoration:none}
